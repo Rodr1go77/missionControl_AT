@@ -1,17 +1,13 @@
 package br.com.infnet.missioncontrol.controller;
 
-import br.com.infnet.missioncontrol.model.ErrorResponse;
-import br.com.infnet.missioncontrol.model.Missao;
-import br.com.infnet.missioncontrol.model.StatusMissao;
+import br.com.infnet.missioncontrol.model.*;
 import br.com.infnet.missioncontrol.service.AutorizacaoLancamentoService;
 import br.com.infnet.missioncontrol.service.MissaoService;
-import br.com.infnet.missioncontrol.service.OpenMeteoClient;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -82,10 +78,34 @@ public class MissaoController {
 
     }
     @GetMapping("/autorizar")
-    public void autorizar() {
-
+    public ResponseEntity<AutorizacaoLancamentoResponse> autorizar(){
+        boolean autorizado = autorizacaoLancamentoService.podeAutorizar();
+        String message = autorizado
+                ? "Lançamento autorizado"
+                : "Condições meterológicas desfavoráveis";
+        AutorizacaoLancamentoResponse response = new AutorizacaoLancamentoResponse(
+                1L,
+                autorizado,
+                message
+        );
+        return ResponseEntity.ok(response);
 
     }
+
+    @PostMapping("/autorizar")
+    public ResponseEntity<AutorizacaoLancamentoResponse> autorizar(@Valid @RequestBody AutorizacaoLancamentoRequest request){
+        boolean autorizado = autorizacaoLancamentoService.podeAutorizar();
+        String message = autorizado
+                ? "Lançamento autorizado"
+                : "Condições meterológicas desfavoráveis";
+        AutorizacaoLancamentoResponse response = new AutorizacaoLancamentoResponse(
+                request.missaoId(),
+                autorizado,
+                message
+        );
+        return ResponseEntity.ok(response);
+    }
+
 }
 
 

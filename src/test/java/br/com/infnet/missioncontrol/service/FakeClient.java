@@ -5,6 +5,6 @@ import br.com.infnet.missioncontrol.model.CondicoesClimaticas;
 public class FakeClient implements ClimaClient {
     @Override
     public CondicoesClimaticas consultarClima() {
-        return new CondicoesClimaticas(0.1,30);
+        return new CondicoesClimaticas(0,15);
     }
 }
