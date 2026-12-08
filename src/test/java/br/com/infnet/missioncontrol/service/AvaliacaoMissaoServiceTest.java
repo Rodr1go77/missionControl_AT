@@ -135,6 +135,12 @@ public class AvaliacaoMissaoServiceTest {
                         () -> avaliacaoMissaoService.avaliar(0L));
         assertEquals("O ID da missão deve ser positivo", exZero.getMessage());
 
+        IllegalArgumentException exNegativo = assertThrows(
+                IllegalArgumentException.class,
+                () -> avaliacaoMissaoService.avaliar(-1L)
+        );
+        assertEquals("O ID da missão deve ser positivo", exNegativo.getMessage());
+
         verifyNoInteractions(missaoService);
     }
 

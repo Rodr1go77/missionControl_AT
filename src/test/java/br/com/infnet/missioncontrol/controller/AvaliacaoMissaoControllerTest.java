@@ -67,4 +67,21 @@ public class AvaliacaoMissaoControllerTest {
 
         verify(avaliacaoMissaoService, times(1)).avaliar(idInexistente);
     }
+
+    @Test
+    void retornar200SeNaoPronta() throws Exception {
+        Long id = 2L;
+        AvaliacaoMissaoResponse resposta = new AvaliacaoMissaoResponse(
+                id, false, "A missão precisa estar planejada"
+        );
+        when(avaliacaoMissaoService.avaliar(id)).thenReturn(resposta);
+
+        mockMvc.perform(get("/avaliacoes/missoes/{id}", id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.missaoId").value(2))
+                .andExpect(jsonPath("$.prontaParaLancamento").value(false))
+                .andExpect(jsonPath("$.mensagem").value("A missão precisa estar planejada"));
+
+        verify(avaliacaoMissaoService, times(1)).avaliar(id);
+    }
 }
