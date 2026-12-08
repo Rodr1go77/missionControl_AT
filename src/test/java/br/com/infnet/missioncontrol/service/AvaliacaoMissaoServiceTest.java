@@ -125,15 +125,15 @@ public class AvaliacaoMissaoServiceTest {
 
     @Test
     void lancarExcecaoIdNullInvalido(){
-        IllegalArgumentException Nulo =
+        IllegalArgumentException exNulo =
                 assertThrows(IllegalArgumentException.class,
                         () -> avaliacaoMissaoService.avaliar(null));
-        assertEquals("O ID da missão deve ser positivo", Nulo.getMessage());
+        assertEquals("O ID da missão deve ser positivo", exNulo.getMessage());
 
-        IllegalArgumentException Zero =
+        IllegalArgumentException exZero =
                 assertThrows(IllegalArgumentException.class,
                         () -> avaliacaoMissaoService.avaliar(0L));
-        assertEquals("O ID da missão deve ser positivo", Zero.getMessage());
+        assertEquals("O ID da missão deve ser positivo", exZero.getMessage());
 
         verifyNoInteractions(missaoService);
     }
